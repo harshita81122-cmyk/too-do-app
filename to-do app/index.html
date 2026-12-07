@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>To-Do List</h1>
+    </header>
+
+    <main>
+      <section class="task-card" aria-labelledby="task-list-heading">
+        <h2 id="task-list-heading">Your tasks</h2>
+
+        <form id="task-form" aria-label="Add a task">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="new-task">Task</label>
+              <input id="new-task" name="task" type="text" required>
+            </div>
+
+            <div class="form-field">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <button type="submit">Add task</button>
+          </div>
+        </form>
+
+        <nav class="filters" aria-label="Task filters">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" data-filter="done" aria-pressed="false">Done</button>
+        </nav>
+
+        <ul id="list" aria-label="Tasks"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p id="remaining-count" aria-live="polite">0 tasks remaining</p>
+    </footer>
+  </body>
+</html>
